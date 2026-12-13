@@ -1,6 +1,6 @@
 <div align="center">
 
-# GradOptNet - NeurIPS 2025 🎯
+# GradOptNet: Numerical Gradient-Based Optimal Covering (NeurIPS 2025) 🎯
 
 ### A Computationally Viable Numerical Gradient-based Technique for Optimal Covering Problems
 
@@ -425,7 +425,7 @@ print(res.best_radius, gon.cover_check(S, res.best_x))
 ## Repository structure
 
 ```
-GradOptNet/
+GradOptNet-Optimal-Covering/
 ├── julia/
 │   ├── Project.toml, Manifest.toml
 │   ├── src/GradOptNet.jl          # Algorithm 1, parallel batched evaluation, inner solvers, example sets

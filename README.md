@@ -17,9 +17,9 @@ Indian Institute of Technology Bombay
 
 **This is the official implementation of GradOptNet from NeurIPS 2025.**
 
-<img src="assets/ellipse_n4.gif" width="760" alt="GradOptNet converging to an optimal 4-ball cover of an ellipse"/>
+<img src="assets/ellipse_n4.gif" width="860" alt="GradOptNet converging to an optimal 4-ball cover of an ellipse"/>
 
-<sub>GradOptNet moving 4 balls from a random start to an optimal cover of the ellipse of Example 4.1 (rendered with the GPU implementation in this repository, <a href="python/animate.py"><code>python/animate.py</code></a>).</sub>
+<sub>GradOptNet moving 4 balls from a random start to an optimal cover of the ellipse of Example 4.1. The last frames show the best cover found (rendered with the GPU implementation in this repository, <a href="python/animate.py"><code>python/animate.py</code></a>).</sub>
 
 </div>
 
@@ -43,14 +43,14 @@ Indian Institute of Technology Bombay
 Given a compact set $\mathcal M \subset \mathbb R^N$ and a budget of $n$ Euclidean balls, find the
 **smallest radius** and the **placement of the $n$ centres** so that the balls cover $\mathcal M$:
 
-$$
+```math
 \epsilon(\mathcal M, n) \;=\; \min_{(x_1,\dots,x_n)\in\mathbb R^{N\times n}}\; \max_{y\in\mathcal M}\; \min_{i=1,\dots,n} \lVert y - x_i\rVert .
-$$
+```
 
 The optimal centres form a **Chebyshev $n$-net** of $\mathcal M$: the best $n$-point summary of the
 set in the worst case. The problem shows up in sensor placement, cell-tower coverage, optimal
 function learning (a Lipschitz function known on the net is known everywhere on $\mathcal M$ up to
-$L\,\epsilon(\mathcal M,n)$), information theory and approximation theory. It is **NP-hard even for
+$`L\,\epsilon(\mathcal M,n)`$), information theory and approximation theory. It is **NP-hard even for
 $n = 1$** (the Chebyshev centre problem), and for $n>1$ it has no convex structure to exploit.
 
 ## Method
@@ -60,13 +60,13 @@ $n = 1$** (the Chebyshev centre problem), and for $n>1$ it has no convex structu
 
 <br/>
 
-With $\mathcal M = \{y : \varphi_j(y)\le 0,\ j=1,\dots,k\}$ for continuously differentiable $\varphi_j$,
+With $`\mathcal M = \{y : \varphi_j(y)\le 0,\ j=1,\dots,k\}`$ for continuously differentiable $\varphi_j$,
 a slack variable $t$ turns the inner max-min into a single maximisation:
 
-$$
+```math
 \epsilon(\mathcal M,n)^2 = \min_{X\in\mathbb R^{N\times n}} G(X),\qquad
 G(X) = \max_{(t,y)}\ \bigl\{\, t \;:\; t \le \lVert y-x_i\rVert^2\ \forall i,\ \ \varphi_j(y)\le 0\ \forall j,\ \ t\ge 0 \,\bigr\}.
-$$
+```
 
 Every optimal centre lies in the ball $B(\mathcal M)$ of radius $2\epsilon(\mathcal M,1)$ around the
 Chebyshev centre (Proposition 2.1), which bounds the search space.
@@ -95,14 +95,14 @@ A zeroth-order method with randomized smoothing and SPIDER-style variance reduct
 Lin et al., 2022 and Liu et al., 2024), plus randomized restarts for global search:
 
 > **for** $t = 0,\dots,T-1$:
-> - **if** $t \bmod q = 0$: sample $w_{1,t},\dots,w_{b_1,t}$ uniformly from the unit sphere in $\mathbb R^{N\times n}$, and set
->   $g_{i,t} = \frac{Nn}{2\delta}\bigl(G(x_t+\delta w_{i,t}) - G(x_t-\delta w_{i,t})\bigr)\,w_{i,t}$ &nbsp;**for each $i$ (in parallel)** and $v_t = \frac1{b_1}\sum_i g_{i,t}$
-> - **else**: sample $b_2$ directions, compute $g_{i,t}$ and $g_{i,t-1}$ (the same directions at $x_{t-1}$) **for each $i$ (in parallel)**, and set $v_t = \frac1{b_2}\sum_i (g_{i,t}-g_{i,t-1}) + v_{t-1}$
-> - $x_{t+1} = \mathrm{Proj}_{B(\mathcal M)^n}(x_t - \gamma v_t)$
+> - **if** $t \bmod q = 0$: sample $`w_{1,t},\dots,w_{b_1,t}`$ uniformly from the unit sphere in $\mathbb R^{N\times n}$, and set
+>   $`g_{i,t} = \frac{Nn}{2\delta}\bigl(G(x_t+\delta w_{i,t}) - G(x_t-\delta w_{i,t})\bigr)\,w_{i,t}`$ &nbsp;**for each $i$ (in parallel)** and $`v_t = \frac1{b_1}\sum_i g_{i,t}`$
+> - **else**: sample $b_2$ directions, compute $g_{i,t}$ and $g_{i,t-1}$ (the same directions at $x_{t-1}$) **for each $i$ (in parallel)**, and set $`v_t = \frac1{b_2}\sum_i (g_{i,t}-g_{i,t-1}) + v_{t-1}`$
+> - $`x_{t+1} = \mathrm{Proj}_{B(\mathcal M)^n}(x_t - \gamma v_t)`$
 
-**Theorem 3.6.** With $b_1 = O(NnL^2/\varepsilon^2)$, $b_2=q=O(\sqrt{Nn}\,L/\varepsilon)$ and
+**Theorem 3.6.** With $b_1 = O(NnL^2/\varepsilon^2)$, $`b_2=q=O(\sqrt{Nn}\,L/\varepsilon)`$ and
 $\gamma=\delta/(2NnL)$, Algorithm 1 reaches a $(\gamma,\delta,\varepsilon)$-generalized Goldstein
-stationary point with at most $O\bigl(N^{3/2}n^2\,\epsilon(\mathcal M,1)\,L^3\delta^{-1}\varepsilon^{-3}\bigr)$
+stationary point with at most $`O\bigl(N^{3/2}n^2\,\epsilon(\mathcal M,1)\,L^3\delta^{-1}\varepsilon^{-3}\bigr)`$
 evaluations of $G$.
 
 Each evaluation of $G$ is a non-convex NLP. The paper solves it globally with **BARON**, because a
@@ -135,7 +135,7 @@ relative standard deviation below 1% for every n.
 
 <br/>
 
-$\varphi_1 = 2y_1^2 - y_2,\ \ \varphi_2 = y_2 - 2(y_1-1)^2,\ \ \varphi_3 = y_2 - 5(y_1+0.1)^2,\ \ \varphi_4 = -0.1-y_1$
+$`\varphi_1 = 2y_1^2 - y_2,\ \ \varphi_2 = y_2 - 2(y_1-1)^2,\ \ \varphi_3 = y_2 - 5(y_1+0.1)^2,\ \ \varphi_4 = -0.1-y_1`$
 
 | n = 1 | n = 2 | n = 3 | n = 4 | n = 5 | n = 6 |
 |:---:|:---:|:---:|:---:|:---:|:---:|
@@ -226,7 +226,7 @@ for when GPU parallelism is wanted.
   $4b_2$) independent NLPs of an iteration goes to its own worker. The free global alternative
   to BARON is **[SCIP](https://scipopt.org)** (Apache 2.0, used through PySCIPOpt). On 20 random
   configurations it returned exactly the same G as multi-start Ipopt.
-- **The GPU path** replaces the NLP by $\max_{y\in\text{cloud}}\min_i\lVert y-x_i\rVert^2$ over a dense
+- **The GPU path** replaces the NLP by $`\max_{y\in\text{cloud}}\min_i\lVert y-x_i\rVert^2`$ over a dense
   uniform cloud of $\mathcal M$. The cloud maximiser is a feasible point of the inner problem, so this
   is a lower bound on G that becomes exact as the cloud gets denser. Every evaluation of an iteration
   becomes one batched tensor operation, which suits low dimension (N = 2, 3), where a cloud can be dense.

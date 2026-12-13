@@ -1,0 +1,8 @@
+numpy
+casadi        # Ipopt backend of NLPG
+pyscipopt     # SCIP: free global solver backend of NLPG
+pyomo         # BARON backend of NLPG (needs the baron executable on PATH)
+matplotlib
+pillow
+# torch: install the CUDA build from https://pytorch.org/get-started/locally/
+torch

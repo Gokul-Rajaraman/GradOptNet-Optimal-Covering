@@ -63,10 +63,11 @@ $n = 1$** (the Chebyshev centre problem), and for $n>1$ it has no convex structu
 With $`\mathcal M = \{y : \varphi_j(y)\le 0,\ j=1,\dots,k\}`$ for continuously differentiable $\varphi_j$,
 a slack variable $t$ turns the inner max-min into a single maximisation:
 
-$$
-\epsilon(\mathcal M,n)^2 = \min_{X\in\mathbb R^{N\times n}} G(X),\qquad
-G(X) = \max_{(t,y)}\ \bigl\lbrace \thinspace  t \ : \ t \le \lVert y-x_i\rVert^2\ \forall i,\ \ \varphi_j(y)\le 0\ \forall j,\ \ t\ge 0 \thinspace \bigr\rbrace .
-$$
+<p align="center">
+
+$`\displaystyle \epsilon(\mathcal M,n)^2 = \min_{X\in\mathbb R^{N\times n}} G(X),\qquad G(X) = \max_{(t,y)}\ \bigl\{\, t \;:\; t \le \lVert y-x_i\rVert^2\ \forall i,\ \ \varphi_j(y)\le 0\ \forall j,\ \ t\ge 0 \,\bigr\}`$
+
+</p>
 
 Every optimal centre lies in the ball $B(\mathcal M)$ of radius $2\epsilon(\mathcal M,1)$ around the
 Chebyshev centre (Proposition 2.1), which bounds the search space.
